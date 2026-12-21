@@ -47,7 +47,7 @@ window.SURVEY_CONFIG = {
     nextLabel: "Continue to the survey",
     backLabel: "Back",
     placeholder: "Film coming soon.",
-    showYouTubeLink: true,
+    showYouTubeLink: false,
   },
 
   // ---------------------------------------------------------------------------
@@ -114,14 +114,6 @@ window.SURVEY_CONFIG = {
         placeholder: "Anything that felt off, confusing, or could be better.",
       },
       {
-        id: "project_roles",
-        type: "textarea",
-        label: "Any interest in working with Funny Fiction Films? In what capacity? (optional)",
-        placeholder: "Acting, editing, helping on set, or anything else",
-        required: false,
-        maxLength: 500,
-      },
-      {
         id: "watch_to_end",
         type: "choice",
         label: "Would you watch this short all the way to the end if it was on social media / YouTube?",
@@ -139,6 +131,14 @@ window.SURVEY_CONFIG = {
         label: "Assume you watched this as a stranger\u2019s film short \u2014 any other feedback?",
         required: true,
         maxLength: 1000,
+      },
+      {
+        id: "project_roles",
+        type: "textarea",
+        label: "Any interest in working with Funny Fiction Films? In what capacity? (optional)",
+        placeholder: "Acting, editing, helping on set, or anything else",
+        required: false,
+        maxLength: 500,
       },
     ],
   },
