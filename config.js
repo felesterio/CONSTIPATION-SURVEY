@@ -88,19 +88,6 @@ window.SURVEY_CONFIG = {
         maxLabel: "Loved it",
       },
       {
-        id: "pacing",
-        type: "choice",
-        label: "How did the pacing and clarity feel?",
-        required: false,
-        options: [
-          "Too slow / hard to follow",
-          "A bit slow or unclear",
-          "Just right",
-          "A bit rushed",
-          "Too fast / confusing",
-        ],
-      },
-      {
         id: "memorable_moments",
         type: "textarea",
         label: "Quick! List scenes, lines, moments that pop in your head, any laughs after watching CONSTIPATION?",
