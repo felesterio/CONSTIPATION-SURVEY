@@ -66,9 +66,13 @@ window.SURVEY_CONFIG = {
   // ---------------------------------------------------------------------------
   SURVEY: {
     title: "Survey",
-    intro: "Tell me what you thought. Only the rating is required.",
+    intro: "Answer every question marked *. Your name, project interest and contact details are optional.",
     submitLabel: "Submit",
     backLabel: "Back",
+    projectContact: {
+      consent: "Yes, Funny Fiction Films may contact me about future projects (optional).",
+      label: "Email, phone, or social handle (optional)",
+    },
     questions: [
       {
         id: "name",
@@ -91,36 +95,37 @@ window.SURVEY_CONFIG = {
         id: "memorable_moments",
         type: "textarea",
         label: "Quick! List scenes, lines, moments that pop in your head, any laughs after watching CONSTIPATION?",
-        required: false,
+        required: true,
         maxLength: 1000,
       },
       {
         id: "craft_notes",
         type: "textarea",
         label: "Any notes on story, pacing, sound, visuals, acting in CONSTIPATION? If you saw this as a stranger, what would be your opinion/description of CONSTIPATION?",
-        required: false,
+        required: true,
         maxLength: 1000,
       },
       {
         id: "changes_suggestions",
         type: "textarea",
         label: "If you could change a thing(s) in CONSTIPATION, what would it be? Any suggestions on CONSTIPATION?",
-        required: false,
+        required: true,
         maxLength: 1000,
         placeholder: "Anything that felt off, confusing, or could be better.",
       },
       {
-        id: "future_fff",
+        id: "project_roles",
         type: "textarea",
-        label: "What\u2019s some things you\u2019d like to see more of in the future from FUNNY FICTION FILMS? Any interest in participating?",
+        label: "Any interest in working with Funny Fiction Films? In what capacity? (optional)",
+        placeholder: "Acting, editing, helping on set, or anything else",
         required: false,
-        maxLength: 1000,
+        maxLength: 500,
       },
       {
         id: "watch_to_end",
         type: "choice",
         label: "Would you watch this short all the way to the end if it was on social media / YouTube?",
-        required: false,
+        required: true,
         options: [
           "Yes, all the way to the end",
           "Maybe \u2014 depends on my mood",
@@ -132,7 +137,7 @@ window.SURVEY_CONFIG = {
         id: "feedback",
         type: "textarea",
         label: "Assume you watched this as a stranger\u2019s film short \u2014 any other feedback?",
-        required: false,
+        required: true,
         maxLength: 1000,
       },
     ],

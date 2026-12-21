@@ -248,6 +248,28 @@
   // ---------- survey ----------
 
   const questions = [];
+  let contactConsent, contactInfo;
+
+  function renderProjectContact(copy) {
+    const group = el("div", "q");
+    const label = el("label", "q-option");
+    contactConsent = el("input");
+    contactConsent.type = "checkbox";
+    contactConsent.autocomplete = "off";
+    label.append(contactConsent, el("span", "", copy.consent));
+    const details = el("label", "q-label hidden", copy.label);
+    contactInfo = el("input");
+    contactInfo.type = "text";
+    contactInfo.maxLength = 254;
+    contactInfo.autocomplete = "off";
+    details.appendChild(contactInfo);
+    contactConsent.addEventListener("change", function () {
+      details.classList.toggle("hidden", !contactConsent.checked);
+      if (!contactConsent.checked) contactInfo.value = "";
+    });
+    group.append(label, details);
+    questionsEl.appendChild(group);
+  }
 
   function normalizeQuestions() {
     const list = Array.isArray(survey.questions) ? survey.questions : [];
@@ -363,6 +385,7 @@
         wrap.appendChild(fs);
       }
       questionsEl.appendChild(wrap);
+      if (q.id === "project_roles" && survey.projectContact) renderProjectContact(survey.projectContact);
     });
   }
 
@@ -386,6 +409,10 @@
       if (q.required && !value) errors.push(q.label);
       answers[q.id] = value;
     });
+    if (contactConsent && contactConsent.checked) {
+      answers.contact_opt_in = "yes";
+      answers.contact_info = sanitizePlain(contactInfo.value, contactInfo.maxLength);
+    }
     return { answers: answers, errors: errors };
   }
 
@@ -411,7 +438,7 @@
 
   /**
    * Sends answers in a POST body (text/plain, a CORS-safelisted type, so no preflight).
-   * Resolves only with a verified success object ({ ok: true }) from an HTTP 2xx JSON
+   * Resolves only with a matching BTS protocol and ok: true from an HTTP 2xx JSON
    * response. Every other outcome rejects. There is no GET or script-tag fallback.
    */
   async function submitRemote(answers, sid) {
@@ -439,6 +466,7 @@
           redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
+            bts_protocol: BTS_PROTOCOL,
             submission_id: sid,
             answers: answers,
             page_url: pageUrlForSubmit(),
@@ -468,10 +496,19 @@
       if (!parsed || !data || typeof data !== "object") {
         throw submitError("Could not verify submission." + KEEP_ANSWERS);
       }
-      if (res.ok && data.ok === true) return data;
+      if (res.ok && data.ok === true) {
+        if (data.bts_protocol !== BTS_PROTOCOL) {
+          throw submitError("The survey version changed. Your response may have been saved. Copy your answers and refresh before continuing.");
+        }
+        return data;
+      }
 
       if (data.ok === false) {
         const msg = safeServerError(data.error);
+        // The previous server rejects the new fields before it can save the row.
+        if (msg === "Invalid submission") {
+          throw submitError("Invalid submission. Your answers are still here. Copy them and refresh to get the latest form before retrying.");
+        }
         if (msg) {
           throw submitError(msg + (/[.!?]$/.test(msg) ? "" : ".") + KEEP_ANSWERS);
         }
@@ -484,7 +521,8 @@
 
   // ---------- BTS reward: redirect to the separate hidden BTS page ----------
 
-  const UNLOCK_KEY = "constipation-survey:bts-unlock";
+  const BTS_PROTOCOL = 3;
+  const UNLOCK_KEY = "constipation-survey:bts-unlock:v" + BTS_PROTOCOL;
   const DEFAULT_BTS_PAGE = "bts.html";
 
   // Relative path inside site/ only: no scheme, no "//", no leading "/", no "..", no query/hash.
@@ -553,7 +591,7 @@
       submitBtn.disabled = true;
       statusEl.textContent = "";
       try {
-        window.location.assign(pagePath);
+        window.location.assign(pagePath + "?v=" + BTS_PROTOCOL);
         return;
       } catch (e) {}
       submitting = false;
@@ -567,7 +605,7 @@
   }
 
   document.getElementById("done-continue").addEventListener("click", function () {
-    window.location.assign(safePagePath(bts.pagePath));
+    window.location.assign(safePagePath(bts.pagePath) + "?v=" + BTS_PROTOCOL);
   });
 
   form.addEventListener("submit", async function (event) {
@@ -581,6 +619,11 @@
     }
     statusEl.textContent = "";
 
+    // An older cached config cannot render the new survey and consent controls.
+    if (!contactConsent || questions.some(function (q) { return q.id === "future_fff"; })) {
+      statusEl.textContent = "Survey updated. Copy your answers and refresh before submitting. Nothing was sent.";
+      return;
+    }
     const hp = form.elements.website;
     if (hp && hp.value) {
       // Honeypot filled (bot or accidental autofill): send nothing, never unlock or

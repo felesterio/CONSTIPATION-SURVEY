@@ -5,7 +5,7 @@
   const bts = cfg.BTS || {};
   const confirmation = cfg.CONFIRMATION || {};
 
-  const UNLOCK_KEY = "constipation-survey:bts-unlock";
+  const UNLOCK_KEY = "constipation-survey:bts-unlock:v3";
   // Ignore unlock flags older than this (guards against stale tabs).
   const UNLOCK_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
@@ -93,9 +93,10 @@
     } catch (e) {
       return null;
     }
-    if (!data || typeof data !== "object" || data.unlocked !== true) return null;
+    if (!data || data.unlocked !== true || data.dryRun !== false) return null;
     const at = Number(data.submittedAt);
-    if (!Number.isFinite(at) || at <= 0 || Date.now() - at > UNLOCK_MAX_AGE_MS) return null;
+    const age = Date.now() - at;
+    if (!Number.isFinite(at) || age < 0 || age >= UNLOCK_MAX_AGE_MS) return null;
     return {
       dryRun: data.dryRun === true,
       btsUrl: typeof data.btsUrl === "string" ? data.btsUrl : "",
