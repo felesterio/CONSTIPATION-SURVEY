@@ -41,7 +41,7 @@ window.SURVEY_CONFIG = {
   // ---------------------------------------------------------------------------
   FILM: {
     type: "youtube",
-    src: "https://youtu.be/sX6JHnslaXM",
+    src: "https://youtu.be/sX6JHnsIaXM",
     title: "CONSTIPATION",
     intro: "Watch the film, then continue to the survey.",
     nextLabel: "Continue to the survey",
