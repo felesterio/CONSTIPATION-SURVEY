@@ -265,6 +265,11 @@ body {
   margin: 0 0 1rem;
 }
 
+.q-missing {
+  outline: 2px dashed #ff6868;
+  outline-offset: 3px;
+}
+
 .q-label,
 .form label.q-label {
   display: flex;

@@ -330,6 +330,7 @@
     questions.forEach(function (q) {
       const wrap = el("div", "q q-" + q.type);
       wrap.setAttribute("data-qid", q.id);
+      q.wrap = wrap;
 
       if (q.type === "text" || q.type === "textarea") {
         const label = el("label", "q-label", labelText(q));
@@ -389,9 +390,17 @@
     });
   }
 
+  function markMissing(wrap, missing) {
+    wrap.classList.toggle("q-missing", missing);
+    wrap.querySelectorAll("input, textarea").forEach(function (control) {
+      if (missing) control.setAttribute("aria-invalid", "true");
+      else control.removeAttribute("aria-invalid");
+    });
+  }
+
   function collectAnswers() {
     const answers = {};
-    const errors = [];
+    let firstMissing = null;
     questions.forEach(function (q) {
       let value = "";
       if (q.type === "text" || q.type === "textarea") {
@@ -406,14 +415,17 @@
           if (!Number.isInteger(n) || n < q.min || n > q.max) value = "";
         }
       }
-      if (q.required && !value) errors.push(q.label);
+      if (q.required) {
+        markMissing(q.wrap, !value);
+        if (!value && !firstMissing) firstMissing = q.wrap;
+      }
       answers[q.id] = value;
     });
     if (contactConsent && contactConsent.checked) {
       answers.contact_opt_in = "yes";
       answers.contact_info = sanitizePlain(contactInfo.value, contactInfo.maxLength);
     }
-    return { answers: answers, errors: errors };
+    return { answers, firstMissing };
   }
 
   // ---------- submit (fail-closed POST body; answers never go in a URL) ----------
@@ -635,18 +647,9 @@
     }
 
     const result = collectAnswers();
-    if (result.errors.length) {
-      statusEl.textContent = "Required: " + result.errors.join("; ");
-      const first = questions.find(function (q) {
-        return result.errors[0] === q.label;
-      });
-      if (first) {
-        const target =
-          first.type === "text" || first.type === "textarea"
-            ? document.getElementById("q-" + first.id)
-            : form.querySelector('input[name="' + first.id + '"]');
-        if (target) target.focus();
-      }
+    if (result.firstMissing) {
+      result.firstMissing.querySelector("input, textarea").focus({ preventScroll: true });
+      result.firstMissing.scrollIntoView({ block: "center" });
       return;
     }
 
@@ -692,8 +695,13 @@
   });
 
   // Any edit to the form starts a new draft id, so an edited retry is a new submission.
-  function onFormEdited() {
+  function onFormEdited(event) {
     submissionId = "";
+    const control = event.target;
+    const wrap = control.closest(".q-missing");
+    if (!wrap) return;
+    const answered = control.type === "radio" ? control.checked : sanitizePlain(control.value, control.maxLength);
+    if (answered) markMissing(wrap, false);
   }
   form.addEventListener("input", onFormEdited);
   form.addEventListener("change", onFormEdited);
