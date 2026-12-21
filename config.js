@@ -22,7 +22,6 @@ window.SURVEY_CONFIG = {
     intro: "Watch the preface, then continue to the film.",
     nextLabel: "Continue to the film",
     placeholder: "Preface video coming soon.",
-    showYouTubeLink: true,
   },
 
   // ---------------------------------------------------------------------------
@@ -35,9 +34,6 @@ window.SURVEY_CONFIG = {
   //               signed-out viewers); they see "Video unavailable".
   //   - Public:   embeds fine.
   //   Recommendation: set the film to Unlisted.
-  //   showYouTubeLink shows a "Watch on YouTube" link under the player, which
-  //   helps if the film stays Private (invited viewers can still open it) or if
-  //   an embed is blocked (e.g. embedding disabled on the video).
   // ---------------------------------------------------------------------------
   FILM: {
     type: "youtube",
@@ -47,7 +43,6 @@ window.SURVEY_CONFIG = {
     nextLabel: "Continue to the survey",
     backLabel: "Back",
     placeholder: "Film coming soon.",
-    showYouTubeLink: false,
   },
 
   // ---------------------------------------------------------------------------
@@ -153,8 +148,7 @@ window.SURVEY_CONFIG = {
   //   pagePath: relative path of the hidden BTS page inside site/ (default "bts.html").
   //             Must be a relative path: no scheme (https:, javascript:, ...),
   //             no "//", no leading "/", no "..". Invalid values fall back to "bts.html".
-  //   type:     "auto" (default) → a YouTube URL is embedded (youtube-nocookie player +
-  //                                "Watch on YouTube" link); any other https:// URL
+  //   type:     "auto" (default) → a YouTube URL is embedded. Any other https:// URL
   //                                (Vimeo, Drive, ...) is shown as a link button.
   //             "youtube"        → treat url as a YouTube video (ID or URL).
   //             "video"          → play url as <video>: local file in site/
@@ -165,7 +159,6 @@ window.SURVEY_CONFIG = {
   //             http://, javascript:, and other values are rejected → placeholder.
   //   eyebrow / heading / body: copy above the video.
   //   ctaLabel: link button text (non-YouTube links).
-  //   youtubeLinkLabel: text of the "Watch on YouTube" link under a YouTube embed.
   //   placeholderNote: text shown in place of the video while url is blank/invalid.
   //   lockedHeading / lockedMessage / lockedBackLabel: copy of the locked state shown
   //             when the BTS page is opened without submitting the survey.
@@ -185,7 +178,6 @@ window.SURVEY_CONFIG = {
     heading: "Behind the scenes",
     body: "Thanks for watching and sharing your thoughts. Here is the behind-the-scenes video.",
     ctaLabel: "Watch the BTS video",
-    youtubeLinkLabel: "Watch on YouTube",
     placeholderNote: "Behind-the-scenes video coming soon.",
     lockedHeading: "Locked",
     lockedMessage: "Complete the survey to unlock the behind-the-scenes video.",

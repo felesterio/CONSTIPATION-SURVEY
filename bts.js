@@ -118,14 +118,6 @@
     iframe.allowFullscreen = true;
     box.appendChild(iframe);
     reward.appendChild(box);
-
-    const note = el("p", "meta media-note");
-    const link = el("a", "", bts.youtubeLinkLabel || "Watch on YouTube");
-    link.href = "https://www.youtube.com/watch?v=" + id;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    note.appendChild(link);
-    reward.appendChild(note);
   }
 
   function renderVideo(src) {

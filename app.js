@@ -193,10 +193,7 @@
 
   function renderMedia(prefix, spec) {
     const box = document.getElementById(prefix + "-media");
-    const linkWrap = document.getElementById(prefix + "-link-wrap");
-    const link = document.getElementById(prefix + "-link");
     clear(box);
-    linkWrap.classList.add("hidden");
 
     setText(prefix + "-title", spec.title || "");
     setText(prefix + "-intro", spec.intro || "");
@@ -238,11 +235,6 @@
       "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
     box.appendChild(iframe);
-
-    if (spec.showYouTubeLink !== false) {
-      link.href = "https://www.youtube.com/watch?v=" + id;
-      linkWrap.classList.remove("hidden");
-    }
   }
 
   // ---------- survey ----------
