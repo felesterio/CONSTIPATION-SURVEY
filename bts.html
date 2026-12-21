@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>CONSTIPATION — Behind the Scenes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <picture>
+        <source
+          media="(max-width: 1024px)"
+          srcset="assets/constipation-background-mobile.jpg"
+          width="1050"
+          height="580"
+        />
+        <img
+          class="bg-still"
+          src="assets/constipation-background.jpg"
+          alt=""
+          width="2096"
+          height="1096"
+          decoding="async"
+        />
+      </picture>
+      <img
+        class="bg-wordmark"
+        src="assets/constipation-wordmark.png"
+        alt=""
+        width="790"
+        height="250"
+        decoding="async"
+      />
+    </div>
+
+    <main class="stage">
+      <!-- Locked: shown when this page is opened without submitting the survey. Contains no BTS video or URL. -->
+      <section id="bts-locked" class="shell float-menu ticket" aria-labelledby="locked-title">
+        <h1 class="ticket-title" id="locked-title" tabindex="-1">Locked</h1>
+        <p class="meta" id="locked-message">Complete the survey to unlock the behind-the-scenes video.</p>
+        <div class="nav">
+          <a class="btn btn-secondary bts-back" id="locked-back" href="./">Go to the survey</a>
+          <span></span>
+        </div>
+      </section>
+
+      <!-- Unlocked: revealed by bts.js only when the post-submit unlock flag is present.
+           The BTS treat is built by bts.js; this container is empty in the HTML source. -->
+      <section id="bts-unlocked" class="shell float-menu ticket hidden" aria-labelledby="done-title" aria-live="polite">
+        <p class="meta" id="done-kicker"></p>
+        <h1 class="ticket-title" id="done-title" tabindex="-1"></h1>
+        <p class="meta" id="done-message"></p>
+        <p class="dry-run hidden" id="dry-run-note">Dry run — SCRIPT_URL is blank, so this response was not saved.</p>
+        <div id="bts-reward" class="bts"></div>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="bts.js"></script>
+  </body>
+</html>
