@@ -121,13 +121,6 @@ window.SURVEY_CONFIG = {
         ],
       },
       {
-        id: "feedback",
-        type: "textarea",
-        label: "Assume you watched this as a stranger\u2019s film short \u2014 any other feedback?",
-        required: true,
-        maxLength: 1000,
-      },
-      {
         id: "project_roles",
         type: "textarea",
         label: "Any interest in working with Funny Fiction Films? In what capacity? (optional)",
