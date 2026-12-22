@@ -17,7 +17,7 @@ window.SURVEY_CONFIG = {
   // ---------------------------------------------------------------------------
   PREFACE: {
     type: "youtube",
-    src: "",
+    src: "https://youtu.be/iwqPPSrhaE0",
     title: "Before the film",
     intro: "Watch the preface, then continue to the film.",
     nextLabel: "Continue to the film",
